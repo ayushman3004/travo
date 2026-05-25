@@ -1,0 +1,396 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   TravelMate / TRAVO — Design System
+   ============================================================ */
+
+/* Google Fonts are loaded via the layout <head> */
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+        @apply font-sans text-gray-100 bg-travo-dark;
+    }
+
+    /* Custom scrollbar — dark theme */
+    ::-webkit-scrollbar {
+        width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+        background: #15222e;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        @apply bg-travo-muted rounded-full;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+        @apply bg-travo-green;
+    }
+}
+
+@layer components {
+    /* ---- Glassmorphism ---- */
+    .glass {
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .glass-dark {
+        background: rgba(22, 45, 83, 0.6);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .glass-white {
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    /* ---- TRAVO Dark Section Background ---- */
+    .travo-section {
+        @apply relative bg-travo-dark overflow-hidden;
+    }
+
+    .travo-section::before {
+        content: '';
+        @apply absolute inset-0 pointer-events-none;
+        background:
+            radial-gradient(ellipse at 20% 0%, rgba(45, 64, 84, 0.5) 0%, transparent 60%),
+            radial-gradient(ellipse at 80% 100%, rgba(45, 64, 84, 0.3) 0%, transparent 60%);
+    }
+
+    /* Cloud/fog overlay effect */
+    .travo-clouds {
+        @apply absolute inset-0 pointer-events-none;
+        background:
+            radial-gradient(ellipse at 10% 50%, rgba(180, 200, 220, 0.08) 0%, transparent 50%),
+            radial-gradient(ellipse at 90% 30%, rgba(180, 200, 220, 0.06) 0%, transparent 50%),
+            radial-gradient(ellipse at 50% 80%, rgba(180, 200, 220, 0.04) 0%, transparent 50%);
+    }
+
+    /* ---- Buttons ---- */
+    .btn-primary {
+        @apply inline-flex items-center justify-center px-6 py-3 text-sm font-semibold text-white
+               bg-gradient-to-r from-primary-600 to-primary-700
+               rounded-xl shadow-md
+               hover:from-primary-700 hover:to-primary-800
+               focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2
+               transition-all duration-300 ease-in-out
+               transform hover:-translate-y-0.5 hover:shadow-lg
+               active:translate-y-0 active:shadow-md;
+    }
+
+    .btn-secondary {
+        @apply inline-flex items-center justify-center px-6 py-3 text-sm font-semibold
+               text-primary-700 bg-white border-2 border-primary-200
+               rounded-xl shadow-sm
+               hover:bg-primary-50 hover:border-primary-300
+               focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2
+               transition-all duration-300 ease-in-out
+               transform hover:-translate-y-0.5;
+    }
+
+    .btn-coral {
+        @apply inline-flex items-center justify-center px-6 py-3 text-sm font-semibold text-white
+               bg-gradient-to-r from-coral-500 to-coral-600
+               rounded-xl shadow-md
+               hover:from-coral-600 hover:to-coral-700
+               focus:outline-none focus:ring-2 focus:ring-coral-500 focus:ring-offset-2
+               transition-all duration-300 ease-in-out
+               transform hover:-translate-y-0.5 hover:shadow-lg;
+    }
+
+    /* TRAVO Green Button */
+    .btn-travo {
+        @apply inline-flex items-center justify-center px-8 py-3.5 text-sm font-bold text-white
+               bg-travo-green rounded-lg shadow-md
+               hover:bg-travo-green-dark
+               focus:outline-none focus:ring-2 focus:ring-travo-green focus:ring-offset-2
+               transition-all duration-300 ease-in-out
+               transform hover:-translate-y-0.5 hover:shadow-lg
+               active:translate-y-0;
+    }
+
+    .btn-sm {
+        @apply px-4 py-2 text-xs;
+    }
+
+    .btn-lg {
+        @apply px-8 py-4 text-base;
+    }
+
+    /* ---- Cards ---- */
+    .card {
+        @apply bg-white rounded-2xl shadow-card overflow-hidden
+               transition-all duration-300 ease-in-out
+               hover:shadow-card-hover hover:-translate-y-1;
+    }
+
+    .card-glass {
+        @apply rounded-2xl shadow-glass overflow-hidden;
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(10px);
+    }
+
+    /* TRAVO white destination card — Polaroid style */
+    .travo-card {
+        @apply bg-white rounded-2xl overflow-hidden transition-all duration-500 ease-in-out;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .travo-card:hover {
+        transform: translateY(-8px) scale(1.02);
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    /* TRAVO Service Card */
+    .travo-service-card {
+        @apply bg-white rounded-2xl p-8 transition-all duration-300 ease-in-out;
+        box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+    }
+
+    .travo-service-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+    }
+
+    /* ---- Form Inputs ---- */
+    .form-input-styled {
+        @apply w-full px-4 py-3 text-gray-700 bg-white
+               border border-gray-200 rounded-xl
+               focus:border-primary-400 focus:ring-2 focus:ring-primary-100
+               transition-all duration-200 placeholder-gray-400;
+    }
+
+    .form-input-dark {
+        @apply w-full px-4 py-3 bg-travo-darker/60 border border-travo-light/20 rounded-xl
+               text-white placeholder-gray-500
+               focus:border-travo-green focus:ring-1 focus:ring-travo-green/30
+               transition-all duration-200;
+    }
+
+    /* ---- Gradient Overlays ---- */
+    .gradient-overlay {
+        background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.2) 50%, transparent 100%);
+    }
+
+    .gradient-overlay-full {
+        background: linear-gradient(135deg, rgba(22,45,83,0.85) 0%, rgba(12,74,110,0.7) 50%, rgba(7,89,133,0.5) 100%);
+    }
+
+    /* ---- Section Headings ---- */
+    .section-heading {
+        @apply text-3xl md:text-4xl font-display font-bold text-primary-950 tracking-tight;
+    }
+
+    .section-subheading {
+        @apply text-lg text-gray-500 max-w-2xl;
+    }
+
+    /* TRAVO section headings — serif/italic style */
+    .travo-heading {
+        @apply font-serif text-3xl md:text-4xl lg:text-5xl text-white tracking-wide;
+        font-style: italic;
+    }
+
+    /* ---- Star Rating ---- */
+    .star-filled {
+        @apply text-gold-400;
+    }
+
+    .star-empty {
+        @apply text-gray-300;
+    }
+
+    /* ---- Badge ---- */
+    .badge {
+        @apply inline-flex items-center px-3 py-1 text-xs font-semibold rounded-full;
+    }
+
+    .badge-primary {
+        @apply badge bg-primary-100 text-primary-700;
+    }
+
+    .badge-coral {
+        @apply badge bg-coral-100 text-coral-700;
+    }
+
+    .badge-gold {
+        @apply badge bg-gold-100 text-gold-700;
+    }
+
+    .badge-ocean {
+        @apply badge bg-ocean-100 text-ocean-700;
+    }
+
+    /* ---- Skeleton Loading ---- */
+    .skeleton {
+        @apply bg-gray-200 rounded-lg animate-pulse;
+    }
+}
+
+@layer utilities {
+    /* Scroll reveal animation trigger */
+    .reveal {
+        opacity: 0;
+        transform: translateY(40px) scale(0.95);
+        transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal.active {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+
+    /* Text gradient */
+    .text-gradient {
+        @apply bg-clip-text text-transparent bg-gradient-to-r from-primary-600 via-ocean-500 to-primary-600 bg-[length:200%_auto] animate-gradient-text;
+    }
+
+    .text-gradient-coral {
+        @apply bg-clip-text text-transparent bg-gradient-to-r from-coral-500 via-gold-400 to-coral-500 bg-[length:200%_auto] animate-gradient-text;
+    }
+
+    /* Line clamp utilities */
+    .line-clamp-2 {
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    .line-clamp-3 {
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    /* Stagger animations for children */
+    .stagger-children > * {
+        opacity: 0;
+        animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .stagger-children > *:nth-child(1) { animation-delay: 0.1s; }
+    .stagger-children > *:nth-child(2) { animation-delay: 0.2s; }
+    .stagger-children > *:nth-child(3) { animation-delay: 0.3s; }
+    .stagger-children > *:nth-child(4) { animation-delay: 0.4s; }
+    .stagger-children > *:nth-child(5) { animation-delay: 0.5s; }
+    .stagger-children > *:nth-child(6) { animation-delay: 0.6s; }
+
+    /* Keyframes for new animations */
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(40px) scale(0.95);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+    }
+
+    @keyframes float {
+        0%, 100% { transform: translateY(0) rotate(0); }
+        50% { transform: translateY(-20px) rotate(5deg); }
+    }
+
+    .animate-float {
+        animation: float 6s ease-in-out infinite;
+    }
+
+    @keyframes pulse-glow {
+        0%, 100% { opacity: 0.5; box-shadow: 0 0 20px rgba(var(--color-primary-500), 0.2); }
+        50% { opacity: 1; box-shadow: 0 0 40px rgba(var(--color-primary-500), 0.6); }
+    }
+
+    .animate-pulse-glow {
+        animation: pulse-glow 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+
+    @keyframes gradient-text {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+
+    .animate-gradient-text {
+        animation: gradient-text 5s ease infinite;
+    }
+
+    /* ---- TRAVO Decorative Patterns ---- */
+
+    /* Cross/plus pattern — scattered small crosses */
+    .travo-crosses {
+        position: relative;
+    }
+
+    .travo-crosses::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: 200px;
+        pointer-events: none;
+        background-image:
+            url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M5 0h2v12H5zM0 5h12v2H0z' fill='%23ffffff' fill-opacity='0.12'/%3E%3C/svg%3E");
+        background-size: 20px 20px;
+        mask-image: radial-gradient(ellipse at center right, black 20%, transparent 70%);
+        -webkit-mask-image: radial-gradient(ellipse at center right, black 20%, transparent 70%);
+    }
+
+    /* Diamond dot pattern */
+    .travo-dots {
+        position: relative;
+    }
+
+    .travo-dots::before {
+        content: '';
+        position: absolute;
+        width: 120px;
+        height: 120px;
+        pointer-events: none;
+        background-image: radial-gradient(circle, rgba(34, 197, 94, 0.4) 1.5px, transparent 1.5px);
+        background-size: 10px 10px;
+        transform: rotate(45deg);
+    }
+
+    /* World map faded background */
+    .travo-world-map {
+        position: relative;
+    }
+
+    .travo-world-map::before {
+        content: '';
+        @apply absolute inset-0 pointer-events-none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 500'%3E%3Cellipse cx='200' cy='200' rx='120' ry='100' fill='none' stroke='%23ffffff' stroke-width='0.5' opacity='0.04'/%3E%3Cellipse cx='500' cy='250' rx='80' ry='120' fill='none' stroke='%23ffffff' stroke-width='0.5' opacity='0.04'/%3E%3Cellipse cx='750' cy='180' rx='150' ry='80' fill='none' stroke='%23ffffff' stroke-width='0.5' opacity='0.04'/%3E%3Cellipse cx='350' cy='350' rx='100' ry='60' fill='none' stroke='%23ffffff' stroke-width='0.5' opacity='0.04'/%3E%3Cellipse cx='650' cy='380' rx='120' ry='70' fill='none' stroke='%23ffffff' stroke-width='0.5' opacity='0.04'/%3E%3C/svg%3E");
+        background-size: cover;
+        background-position: center;
+        opacity: 0.5;
+    }
+
+    /* Scrollbar hide utility */
+    .scrollbar-hide::-webkit-scrollbar {
+        display: none;
+    }
+    .scrollbar-hide {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+}
