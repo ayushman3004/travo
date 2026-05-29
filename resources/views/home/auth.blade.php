@@ -15,12 +15,12 @@
             @if(auth()->user()->avatar)
                 <img src="{{ auth()->user()->avatar }}" alt="{{ auth()->user()->name }}" class="w-full h-full object-cover">
             @else
-                <span class="text-white text-2xl font-bold font-serif">{{ substr(auth()->user()->name, 0, 1) }}</span>
+                <span class="text-white text-2xl font-bold font-display">{{ substr(auth()->user()->name, 0, 1) }}</span>
             @endif
         </div>
 
         <h1 class="text-3xl md:text-5xl font-display font-bold text-white mb-2 tracking-wide">
-            Welcome back, {{ auth()->user()->name }}! ✨
+            Welcome back, {{ auth()->user()->name }}
         </h1>
         <p class="text-gray-300 text-sm md:text-base max-w-md mx-auto mb-8 font-medium">
             Where will your curiosity and wanderlust take you today?
@@ -54,13 +54,13 @@
                 <div class="w-12 h-12 rounded-xl bg-travo-green/20 flex items-center justify-center mb-5 text-travo-green">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
                 </div>
-                <h3 class="text-white font-bold text-lg mb-2">🔮 AI Travel Planner</h3>
+                <h3 class="text-white font-bold text-lg mb-2">AI Travel Planner</h3>
                 <p class="text-gray-400 text-xs leading-relaxed mb-6 font-medium">
                     Enter your preferences and let our Google Gemini AI model generate a completely customized day-by-day travel itinerary with hotels, food, and activities.
                 </p>
             </div>
             <a href="{{ route('ai-planner.index') }}" class="btn-travo text-center py-2.5 text-xs w-full font-bold">
-                Launch AI Planner
+                Launch AI Travel Planner
             </a>
         </div>
 
@@ -71,7 +71,7 @@
                 <div class="w-12 h-12 rounded-xl bg-sky-500/20 flex items-center justify-center mb-5 text-sky-400">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
                 </div>
-                <h3 class="text-white font-bold text-lg mb-2">✈️ My Trips</h3>
+                <h3 class="text-white font-bold text-lg mb-2">My Trips</h3>
                 <p class="text-gray-400 text-xs leading-relaxed mb-6 font-medium">
                     Create manual trip structures, select preset destinations, and customize dates and budgets. Keep all your travel ideas structured in one place.
                 </p>
@@ -88,7 +88,7 @@
                 <div class="w-12 h-12 rounded-xl bg-amber-500/20 flex items-center justify-center mb-5 text-amber-400">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z"/></svg>
                 </div>
-                <h3 class="text-white font-bold text-lg mb-2">📦 Holiday Packages</h3>
+                <h3 class="text-white font-bold text-lg mb-2">Holiday Packages</h3>
                 <p class="text-gray-400 text-xs leading-relaxed mb-6 font-medium">
                     Browse hand-picked featured vacation packages. Check out ratings, itineraries, active bookings, and travel discounts.
                 </p>
@@ -109,7 +109,10 @@
             <div>
                 <div class="flex items-center justify-between mb-6">
                     <h3 class="text-white font-bold text-lg flex items-center gap-2">
-                        <span>🔮</span> Recent AI Itineraries
+                        <svg class="w-5 h-5 text-travo-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                        </svg>
+                        Recent AI Itineraries
                     </h3>
                     @if($recentAiTrips->count() > 0)
                         <span class="text-xs text-travo-green font-semibold">Gemini Powered</span>
@@ -137,8 +140,12 @@
                         @endforeach
                     </div>
                 @else
-                    <div class="bg-travo-darker/40 border border-dashed border-white/10 rounded-xl p-8 text-center">
-                        <span class="block text-2xl mb-2">🤖</span>
+                    <div class="bg-travo-darker/40 border border-dashed border-white/10 rounded-xl p-8 text-center shadow-lg">
+                        <div class="w-12 h-12 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center mx-auto mb-3 text-travo-green">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                            </svg>
+                        </div>
                         <h4 class="text-white font-medium text-sm mb-1">No AI trips generated yet</h4>
                         <p class="text-gray-500 text-xs mb-4">Let our AI build your dream plan in seconds.</p>
                         <a href="{{ route('ai-planner.index') }}" class="text-xs text-travo-green hover:underline font-bold">Generate with AI</a>
@@ -150,7 +157,10 @@
             <div>
                 <div class="flex items-center justify-between mb-6">
                     <h3 class="text-white font-bold text-lg flex items-center gap-2">
-                        <span>✈️</span> Your Saved Custom Trips
+                        <svg class="w-5 h-5 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
+                        </svg>
+                        Your Saved Custom Trips
                     </h3>
                     <a href="{{ route('trips.index') }}" class="text-xs text-travo-green hover:underline font-semibold">View All</a>
                 </div>
@@ -173,8 +183,12 @@
                         @endforeach
                     </div>
                 @else
-                    <div class="bg-travo-darker/40 border border-dashed border-white/10 rounded-xl p-8 text-center">
-                        <span class="block text-2xl mb-2">🗺️</span>
+                    <div class="bg-travo-darker/40 border border-dashed border-white/10 rounded-xl p-8 text-center shadow-lg">
+                        <div class="w-12 h-12 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center mx-auto mb-3 text-sky-400">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/>
+                            </svg>
+                        </div>
                         <h4 class="text-white font-medium text-sm mb-1">No custom trips planned yet</h4>
                         <p class="text-gray-500 text-xs mb-4">Start mapping out your next vacation manually.</p>
                         <a href="{{ route('trips.create') }}" class="text-xs text-sky-400 hover:underline font-bold">Plan Manually</a>
@@ -186,25 +200,32 @@
         {{-- Right Column: Interactive weather search widget --}}
         <div>
             <div class="bg-gradient-to-br from-travo-darker/60 to-travo-dark/95 border border-white/5 rounded-2xl p-6 shadow-xl relative"
-                 x-data="weatherWidget()">
+                 x-data="interactiveWeatherWidget()">
                 <h3 class="text-white font-bold text-base mb-4 flex items-center gap-2">
-                    <span>🌤️</span> Destination Weather Finder
+                    <svg class="w-5 h-5 text-travo-green flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m12.728 12.728l.707.707M12 8a4 4 0 100 8 4 4 0 000-8z"/>
+                    </svg>
+                    Destination Weather Finder
                 </h3>
                 <p class="text-gray-400 text-xs leading-relaxed mb-4 font-medium">
-                    Select any destination to instantly get real-time temperature, humidity, and weather conditions.
+                    Search any destination to instantly get real-time temperature, humidity, and weather conditions.
                 </p>
 
                 <div class="space-y-4">
-                    {{-- Dropdown Selection --}}
-                    <div class="relative">
-                        <select x-model="selectedDestinationId"
-                                @change="getWeather()"
-                                class="w-full px-3 py-2 bg-white/5 hover:bg-white/10 focus:bg-white/10 border border-white/10 focus:border-travo-green text-white rounded-lg text-xs focus:ring-0 focus:outline-none transition-all cursor-pointer">
-                            <option value="" class="bg-travo-dark text-gray-500">Select a destination...</option>
-                            @foreach($destinationsList as $dest)
-                                <option value="{{ $dest->id }}" class="bg-travo-dark text-white">{{ $dest->name }} ({{ $dest->country }})</option>
-                            @endforeach
-                        </select>
+                    {{-- Search Input and Button --}}
+                    <div class="flex gap-2">
+                        <div class="relative flex-1">
+                            <input type="text"
+                                   x-model="searchQuery"
+                                   @keydown.enter.prevent="getWeather()"
+                                   placeholder="Enter destination (e.g. Cancún, Tokyo...)"
+                                   class="w-full px-3.5 py-2 bg-white/5 hover:bg-white/10 focus:bg-white/10 border border-white/10 focus:border-travo-green text-white rounded-xl text-xs focus:ring-0 focus:outline-none transition-all placeholder-gray-500">
+                        </div>
+                        <button type="button"
+                                @click="getWeather()"
+                                class="px-4 py-2 bg-travo-green hover:bg-travo-green-dark text-white font-bold text-xs rounded-xl transition-all duration-300">
+                            Search
+                        </button>
                     </div>
 
                     {{-- Weather View States --}}
@@ -262,7 +283,8 @@
     <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 border-t border-white/5">
         <div class="flex items-center justify-between mb-8">
             <h3 class="text-white font-bold text-lg flex items-center gap-2">
-                <span>🌟</span> Recommended Packages For You
+                <svg class="w-5 h-5 text-gold-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                Recommended Packages For You
             </h3>
             <a href="{{ route('packages.index') }}" class="text-xs text-travo-green font-semibold hover:underline">View All</a>
         </div>
@@ -276,14 +298,15 @@
 
 @push('scripts')
 <script>
-function weatherWidget() {
+function interactiveWeatherWidget() {
     return {
-        selectedDestinationId: '',
+        searchQuery: '',
         loading: false,
         data: null,
         error: null,
         async getWeather() {
-            if (!this.selectedDestinationId) {
+            const query = this.searchQuery.trim();
+            if (!query) {
                 this.data = null;
                 this.error = null;
                 return;
@@ -291,11 +314,11 @@ function weatherWidget() {
             this.loading = true;
             this.data = null;
             this.error = null;
-
+ 
             try {
-                const response = await fetch(`/api/weather/${this.selectedDestinationId}`);
+                const response = await fetch(`/api/weather/search/${encodeURIComponent(query)}`);
                 const result = await response.json();
-
+ 
                 if (response.ok && result.available !== false) {
                     this.data = result;
                 } else {

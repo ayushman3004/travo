@@ -242,7 +242,7 @@
 
                 <div class="space-y-6">
                     <div>
-                        <h3 class="font-serif text-2xl md:text-3xl text-white italic mb-4">Moulay Idriss: The Sacred</h3>
+                        <h3 class="font-display text-2xl md:text-3xl text-white mb-4">Moulay Idriss: The Sacred</h3>
                         <p class="text-gray-400 text-sm leading-relaxed">
                             We arrived in Tangier with the ferry from Geneva and had already passed beautiful Chefchaouen. Moulay Idriss would be our next destination before continuing to Fez. We heard that it was considered as an alternative to the Muslim pilgrimage to Mecca by many Moroccans. It was here that Moulay Idriss I, the great-great-great grandson of the Prophet Muhammad, arrived in 789, bringing the religion of Islam to Morocco.
                         </p>
@@ -290,7 +290,7 @@
 
                 <div class="space-y-6">
                     <div>
-                        <h3 class="font-serif text-2xl md:text-3xl text-white italic mb-4">Kyoto: Ancient Temples</h3>
+                        <h3 class="font-display text-2xl md:text-3xl text-white mb-4">Kyoto: Ancient Temples</h3>
                         <p class="text-gray-400 text-sm leading-relaxed">
                             Walking through the bamboo groves of Arashiyama feels like stepping into another world. The ancient temples of Kyoto hold centuries of stories, and every garden is a masterpiece of design and tranquility. The culture, the food, and the people make Japan an unforgettable experience.
                         </p>
@@ -338,7 +338,7 @@
 
                 <div class="space-y-6">
                     <div>
-                        <h3 class="font-serif text-2xl md:text-3xl text-white italic mb-4">Santorini: The Dream Island</h3>
+                        <h3 class="font-display text-2xl md:text-3xl text-white mb-4">Santorini: The Dream Island</h3>
                         <p class="text-gray-400 text-sm leading-relaxed">
                             The whitewashed buildings of Santorini against the deep blue Aegean Sea create a picture that no camera can truly capture. Watching the sunset from Oia is a spiritual experience. The volcanic beaches, the incredible wine, and the warm hospitality of the Greek people make every moment magical.
                         </p>

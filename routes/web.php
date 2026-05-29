@@ -30,6 +30,7 @@ Route::get('/', [HomeController::class, 'index'])->name('home');
 
 // Weather API — public JSON endpoint for the weather widget
 Route::get('/api/weather/{destination}', [WeatherController::class, 'show'])->name('weather.show');
+Route::get('/api/weather/search/{query}', [WeatherController::class, 'search'])->name('weather.search');
 
 // ── Authenticated Routes ───────────────────────────────────────
 Route::middleware('auth')->group(function () {

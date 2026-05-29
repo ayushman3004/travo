@@ -62,7 +62,7 @@
             {{-- Step 1: Destination & Budget --}}
             <div x-show="step === 1" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 translate-x-4" x-transition:enter-end="opacity-100 translate-x-0">
                 <div class="bg-travo-darker/60 rounded-2xl p-6 md:p-8 border border-white/5 space-y-6">
-                    <h2 class="text-xl font-serif italic text-white mb-2">Where & When?</h2>
+                    <h2 class="text-xl font-display text-white mb-2">Where & When?</h2>
                     <p class="text-gray-500 text-sm mb-6">Tell us about your dream destination and budget.</p>
 
                     <div class="space-y-5">
@@ -76,16 +76,16 @@
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                             <div>
-                                <label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Budget (USD) *</label>
+                                <label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Budget (INR) *</label>
                                 <select name="budget" x-model="form.budget" required class="form-input-dark">
                                     <option value="">Select budget</option>
-                                    <option value="500">Under $500</option>
-                                    <option value="1000">$500 - $1,000</option>
-                                    <option value="2000">$1,000 - $2,000</option>
-                                    <option value="3000">$2,000 - $3,000</option>
-                                    <option value="5000">$3,000 - $5,000</option>
-                                    <option value="10000">$5,000 - $10,000</option>
-                                    <option value="15000">$10,000+</option>
+                                    <option value="42750">Under ₹42,750</option>
+                                    <option value="85500">₹42,750 - ₹85,500</option>
+                                    <option value="171000">₹85,500 - ₹1,71,000</option>
+                                    <option value="256500">₹1,71,000 - ₹2,56,500</option>
+                                    <option value="427500">₹2,56,500 - ₹4,27,500</option>
+                                    <option value="855000">₹4,27,500 - ₹8,55,000</option>
+                                    <option value="1282500">₹8,55,000+</option>
                                 </select>
                                 @error('budget') <p class="text-red-400 text-xs mt-1">{{ $message }}</p> @enderror
                             </div>
@@ -138,7 +138,7 @@
             {{-- Step 2: Travel Style & Interests --}}
             <div x-show="step === 2" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 translate-x-4" x-transition:enter-end="opacity-100 translate-x-0">
                 <div class="bg-travo-darker/60 rounded-2xl p-6 md:p-8 border border-white/5 space-y-6">
-                    <h2 class="text-xl font-serif italic text-white mb-2">Your Travel Style</h2>
+                    <h2 class="text-xl font-display text-white mb-2">Your Travel Style</h2>
                     <p class="text-gray-500 text-sm mb-6">Help us understand how you like to travel.</p>
 
                     <div class="space-y-5">
@@ -186,7 +186,7 @@
             {{-- Step 3: Preferences --}}
             <div x-show="step === 3" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 translate-x-4" x-transition:enter-end="opacity-100 translate-x-0">
                 <div class="bg-travo-darker/60 rounded-2xl p-6 md:p-8 border border-white/5 space-y-6">
-                    <h2 class="text-xl font-serif italic text-white mb-2">Your Preferences</h2>
+                    <h2 class="text-xl font-display text-white mb-2">Your Preferences</h2>
                     <p class="text-gray-500 text-sm mb-6">Fine-tune your experience.</p>
 
                     <div class="space-y-5">
@@ -248,7 +248,7 @@
             {{-- Step 4: Review & Submit --}}
             <div x-show="step === 4" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 translate-x-4" x-transition:enter-end="opacity-100 translate-x-0">
                 <div class="bg-travo-darker/60 rounded-2xl p-6 md:p-8 border border-white/5 space-y-6">
-                    <h2 class="text-xl font-serif italic text-white mb-2">Review Your Trip</h2>
+                    <h2 class="text-xl font-display text-white mb-2">Review Your Trip</h2>
                     <p class="text-gray-500 text-sm mb-6">Here's a summary of your preferences. Click "Generate" to create your AI-powered itinerary!</p>
 
                     <div class="space-y-3">
@@ -258,7 +258,7 @@
                         </div>
                         <div class="flex justify-between py-2.5 border-b border-white/5">
                             <span class="text-gray-500 text-sm">Budget</span>
-                            <span class="text-travo-green font-medium text-sm" x-text="form.budget ? '$' + Number(form.budget).toLocaleString() : '—'"></span>
+                            <span class="text-travo-green font-medium text-sm" x-text="form.budget ? '₹' + Number(form.budget).toLocaleString('en-IN') : '—'"></span>
                         </div>
                         <div class="flex justify-between py-2.5 border-b border-white/5">
                             <span class="text-gray-500 text-sm">Travelers</span>
@@ -323,7 +323,7 @@
              class="fixed inset-0 bg-travo-darkest/90 backdrop-blur-sm z-50 flex items-center justify-center">
             <div class="text-center">
                 <div class="w-16 h-16 border-4 border-travo-green/20 border-t-travo-green rounded-full animate-spin mx-auto mb-6"></div>
-                <h3 class="text-white text-xl font-serif italic mb-2">Creating Your Dream Trip...</h3>
+                <h3 class="text-white text-xl font-display mb-2">Creating Your Dream Trip...</h3>
                 <p class="text-gray-400 text-sm">Our AI is crafting a personalized itinerary just for you.</p>
             </div>
         </div>

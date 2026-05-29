@@ -97,10 +97,10 @@ class HolidayPackage extends Model
     {
         if ($budget) {
             return match ($budget) {
-                'budget'  => $query->where('price', '<=', 500),
-                'mid'     => $query->where('price', '>', 500)->where('price', '<=', 2000),
-                'premium' => $query->where('price', '>', 2000)->where('price', '<=', 5000),
-                'luxury'  => $query->where('price', '>', 5000),
+                'budget'  => $query->where('price', '<=', 42750),
+                'mid'     => $query->where('price', '>', 42750)->where('price', '<=', 171000),
+                'premium' => $query->where('price', '>', 171000)->where('price', '<=', 427500),
+                'luxury'  => $query->where('price', '>', 427500),
                 default   => $query,
             };
         }
@@ -116,7 +116,7 @@ class HolidayPackage extends Model
 
     public function getFormattedPriceAttribute(): string
     {
-        return '$' . number_format($this->price);
+        return '₹' . number_format($this->price);
     }
 
     public function getImageUrlAttribute(): string

@@ -201,10 +201,9 @@
         @apply text-lg text-gray-500 max-w-2xl;
     }
 
-    /* TRAVO section headings — serif/italic style */
+    /* TRAVO section headings */
     .travo-heading {
-        @apply font-serif text-3xl md:text-4xl lg:text-5xl text-white tracking-wide;
-        font-style: italic;
+        @apply font-display text-3xl md:text-4xl lg:text-5xl text-white tracking-wide;
     }
 
     /* ---- Star Rating ---- */

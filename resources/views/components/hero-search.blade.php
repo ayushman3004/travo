@@ -23,51 +23,7 @@
             TRAVEL AND EXPLORE
         </h1>
 
-        {{-- Search Bar — TRAVO style with check-in/check-out --}}
-        <div class="animate-fade-in-up" style="animation-delay: 0.3s">
-            <form action="{{ route('destinations.index') }}" method="GET"
-                  class="flex flex-col md:flex-row items-stretch bg-white/90 backdrop-blur-xl rounded-xl overflow-hidden shadow-2xl max-w-3xl mx-auto transition-all duration-500 hover:shadow-[0_20px_60px_rgba(0,0,0,0.3)]"
-                  id="hero-search-form">
 
-                {{-- Where You Want to Go --}}
-                <div class="flex-1 px-5 py-4 border-b md:border-b-0 md:border-r border-gray-200/60">
-                    <label class="block text-xs font-bold text-gray-800 mb-1 text-left">Where You Want to go</label>
-                    <div class="flex items-center">
-                        <svg class="w-4 h-4 text-gray-400 mr-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                        </svg>
-                        <input type="text" name="search" placeholder="Search your Location"
-                               class="w-full text-gray-600 placeholder-gray-400 bg-transparent border-none focus:ring-0 focus:outline-none text-sm"
-                               id="hero-search-input">
-                    </div>
-                </div>
-
-                {{-- Check-in --}}
-                <div class="flex-shrink-0 px-5 py-4 border-b md:border-b-0 md:border-r border-gray-200/60">
-                    <label class="block text-xs font-bold text-gray-800 mb-1 text-left">Check-in</label>
-                    <input type="date" name="check_in"
-                           class="text-gray-500 bg-transparent border-none focus:ring-0 focus:outline-none text-sm w-full cursor-pointer"
-                           id="hero-checkin-input">
-                </div>
-
-                {{-- Check-out --}}
-                <div class="flex-shrink-0 px-5 py-4 border-b md:border-b-0 md:border-r border-gray-200/60">
-                    <label class="block text-xs font-bold text-gray-800 mb-1 text-left">Check-out</label>
-                    <input type="date" name="check_out"
-                           class="text-gray-500 bg-transparent border-none focus:ring-0 focus:outline-none text-sm w-full cursor-pointer"
-                           id="hero-checkout-input">
-                </div>
-
-                {{-- Explore Now Button --}}
-                <div class="flex items-center p-2">
-                    <button type="submit"
-                            class="w-full md:w-auto px-8 py-3.5 bg-travo-green hover:bg-travo-green-dark text-white font-bold text-sm rounded-lg transition-all duration-300 transform hover:scale-105 shadow-md hover:shadow-lg whitespace-nowrap"
-                            id="hero-search-button">
-                        Explore Now
-                    </button>
-                </div>
-            </form>
-        </div>
     </div>
 
     {{-- Bottom gradient fade into dark body --}}

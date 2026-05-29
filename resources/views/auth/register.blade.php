@@ -21,7 +21,7 @@
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
                         </svg>
                     </div>
-                    <h1 class="text-3xl font-serif italic text-white tracking-wide">Create Your Account</h1>
+                    <h1 class="text-3xl font-display text-white tracking-wide">Create Your Account</h1>
                     <p class="text-travo-muted text-sm mt-2">Start exploring the world with TRAVO</p>
                 </div>
 
@@ -87,7 +87,7 @@
                 <div class="absolute inset-0 bg-gradient-to-r from-travo-darker/80 to-transparent"></div>
                 <div class="absolute inset-0 bg-gradient-to-t from-travo-darker via-travo-darker/20 to-transparent flex flex-col justify-end p-12">
                     <span class="text-travo-green text-xs font-bold uppercase tracking-widest mb-2">Discovery</span>
-                    <h3 class="text-3xl font-serif italic text-white leading-tight mb-4">Explore. Dream. Discover.</h3>
+                    <h3 class="text-3xl font-display text-white leading-tight mb-4">Explore. Dream. Discover.</h3>
                     <p class="text-sm text-gray-300 max-w-sm">Create your free account today and unlock custom itineraries, destination updates, and exclusive travel guides.</p>
                 </div>
             </div>

@@ -64,7 +64,7 @@
         {{-- Day-by-Day Itinerary --}}
         @if(!empty($result['itinerary']))
             <div>
-                <h2 class="text-xl font-serif italic text-white mb-6 flex items-center gap-2">
+                <h2 class="text-xl font-display text-white mb-6 flex items-center gap-2">
                     <span class="text-2xl">📋</span> Day-by-Day Itinerary
                 </h2>
                 <div class="relative space-y-6">
@@ -99,7 +99,7 @@
                                                     <p class="text-xs text-amber-400 font-bold mb-1">Morning · {{ $day['morning']['time'] ?? '8:00 AM - 12:00 PM' }}</p>
                                                     <p class="text-sm text-gray-300">{{ $day['morning']['activity'] ?? '' }}</p>
                                                     @if(!empty($day['morning']['tip']))
-                                                        <p class="text-xs text-gray-500 mt-1 italic">💡 {{ $day['morning']['tip'] }}</p>
+                                                        <p class="text-xs text-gray-500 mt-1 ">💡 {{ $day['morning']['tip'] }}</p>
                                                     @endif
                                                 </div>
                                             </div>
@@ -113,7 +113,7 @@
                                                     <p class="text-xs text-sky-400 font-bold mb-1">Afternoon · {{ $day['afternoon']['time'] ?? '1:00 PM - 5:00 PM' }}</p>
                                                     <p class="text-sm text-gray-300">{{ $day['afternoon']['activity'] ?? '' }}</p>
                                                     @if(!empty($day['afternoon']['tip']))
-                                                        <p class="text-xs text-gray-500 mt-1 italic">💡 {{ $day['afternoon']['tip'] }}</p>
+                                                        <p class="text-xs text-gray-500 mt-1 ">💡 {{ $day['afternoon']['tip'] }}</p>
                                                     @endif
                                                 </div>
                                             </div>
@@ -127,7 +127,7 @@
                                                     <p class="text-xs text-indigo-400 font-bold mb-1">Evening · {{ $day['evening']['time'] ?? '6:00 PM - 10:00 PM' }}</p>
                                                     <p class="text-sm text-gray-300">{{ $day['evening']['activity'] ?? '' }}</p>
                                                     @if(!empty($day['evening']['tip']))
-                                                        <p class="text-xs text-gray-500 mt-1 italic">💡 {{ $day['evening']['tip'] }}</p>
+                                                        <p class="text-xs text-gray-500 mt-1 ">💡 {{ $day['evening']['tip'] }}</p>
                                                     @endif
                                                 </div>
                                             </div>
@@ -144,7 +144,7 @@
         {{-- Budget Breakdown --}}
         @if(!empty($result['budget_breakdown']))
             <div class="bg-travo-darker/60 rounded-2xl p-6 border border-white/5">
-                <h2 class="text-xl font-serif italic text-white mb-5 flex items-center gap-2">
+                <h2 class="text-xl font-display text-white mb-5 flex items-center gap-2">
                     <span class="text-2xl">💰</span> Budget Breakdown
                 </h2>
                 <div class="space-y-3">
@@ -154,7 +154,7 @@
                             <div>
                                 <div class="flex justify-between text-sm mb-1">
                                     <span class="text-gray-400">{{ $label }}</span>
-                                    <span class="text-white font-medium">${{ number_format($result['budget_breakdown'][$key]) }}</span>
+                                    <span class="text-white font-medium">₹{{ number_format($result['budget_breakdown'][$key]) }}</span>
                                 </div>
                                 <div class="h-1.5 bg-white/5 rounded-full overflow-hidden">
                                     <div class="h-full bg-travo-green rounded-full transition-all" style="width: {{ $pct }}%"></div>
@@ -164,7 +164,7 @@
                     @endforeach
                     <div class="flex justify-between pt-3 border-t border-white/10">
                         <span class="text-white font-bold">Total</span>
-                        <span class="text-travo-green font-bold text-lg">${{ number_format($result['budget_breakdown']['total'] ?? 0) }}</span>
+                        <span class="text-travo-green font-bold text-lg">₹{{ number_format($result['budget_breakdown']['total'] ?? 0) }}</span>
                     </div>
                 </div>
             </div>
@@ -173,14 +173,14 @@
         {{-- Hotel Recommendations --}}
         @if(!empty($result['hotel_recommendations']))
             <div>
-                <h2 class="text-xl font-serif italic text-white mb-5 flex items-center gap-2">
+                <h2 class="text-xl font-display text-white mb-5 flex items-center gap-2">
                     <span class="text-2xl">🏨</span> Hotel Recommendations
                 </h2>
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                     @foreach($result['hotel_recommendations'] as $hotel)
                         <div class="bg-travo-darker/60 rounded-xl p-4 border border-white/5">
                             <h4 class="text-white font-bold text-sm mb-1">{{ $hotel['name'] ?? '' }}</h4>
-                            <p class="text-travo-green text-xs font-medium mb-2">{{ $hotel['type'] ?? '' }} · ${{ $hotel['price_per_night'] ?? 0 }}/night</p>
+                            <p class="text-travo-green text-xs font-medium mb-2">{{ $hotel['type'] ?? '' }} · ₹{{ $hotel['price_per_night'] ?? 0 }}/night</p>
                             <p class="text-gray-400 text-xs leading-relaxed">{{ $hotel['description'] ?? '' }}</p>
                             <div class="flex items-center gap-1 mt-2">
                                 <svg class="w-3 h-3 text-gold-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
@@ -195,7 +195,7 @@
         {{-- Activities --}}
         @if(!empty($result['activities']))
             <div>
-                <h2 class="text-xl font-serif italic text-white mb-5 flex items-center gap-2">
+                <h2 class="text-xl font-display text-white mb-5 flex items-center gap-2">
                     <span class="text-2xl">🎯</span> Recommended Activities
                 </h2>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -206,7 +206,7 @@
                             </div>
                             <div>
                                 <h4 class="text-white font-bold text-sm">{{ $act['name'] ?? '' }}</h4>
-                                <p class="text-xs text-gray-500 mb-1">{{ $act['category'] ?? '' }} · ~${{ $act['estimated_cost'] ?? 0 }}</p>
+                                <p class="text-xs text-gray-500 mb-1">{{ $act['category'] ?? '' }} · ~₹{{ $act['estimated_cost'] ?? 0 }}</p>
                                 <p class="text-gray-400 text-xs">{{ $act['description'] ?? '' }}</p>
                             </div>
                         </div>
@@ -218,7 +218,7 @@
         {{-- Food Recommendations --}}
         @if(!empty($result['food_recommendations']))
             <div>
-                <h2 class="text-xl font-serif italic text-white mb-5 flex items-center gap-2">
+                <h2 class="text-xl font-display text-white mb-5 flex items-center gap-2">
                     <span class="text-2xl">🍽️</span> Food & Dining
                 </h2>
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -238,7 +238,7 @@
             {{-- Packing Suggestions --}}
             @if(!empty($result['packing_suggestions']))
                 <div class="bg-travo-darker/60 rounded-2xl p-6 border border-white/5">
-                    <h3 class="text-lg font-serif italic text-white mb-4 flex items-center gap-2">
+                    <h3 class="text-lg font-display text-white mb-4 flex items-center gap-2">
                         <span class="text-xl">🧳</span> Packing List
                     </h3>
                     <div class="space-y-2">
@@ -259,7 +259,7 @@
             {{-- Weather Overview --}}
             @if(!empty($result['weather_overview']))
                 <div class="bg-travo-darker/60 rounded-2xl p-6 border border-white/5">
-                    <h3 class="text-lg font-serif italic text-white mb-4 flex items-center gap-2">
+                    <h3 class="text-lg font-display text-white mb-4 flex items-center gap-2">
                         <span class="text-xl">🌤️</span> Weather Overview
                     </h3>
                     <div class="space-y-4">
@@ -289,7 +289,7 @@
         {{-- Transportation --}}
         @if(!empty($result['transportation']))
             <div class="bg-travo-darker/60 rounded-2xl p-6 border border-white/5">
-                <h2 class="text-xl font-serif italic text-white mb-5 flex items-center gap-2">
+                <h2 class="text-xl font-display text-white mb-5 flex items-center gap-2">
                     <span class="text-2xl">🚗</span> Transportation Guide
                 </h2>
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">

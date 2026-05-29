@@ -21,7 +21,7 @@
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
                         </svg>
                     </div>
-                    <h1 class="text-3xl font-serif italic text-white tracking-wide">Confirm Password</h1>
+                    <h1 class="text-3xl font-display text-white tracking-wide">Confirm Password</h1>
                     <p class="text-travo-muted text-sm mt-2">This is a secure area of the application. Please confirm your password before continuing.</p>
                 </div>
 
@@ -51,7 +51,7 @@
                 <div class="absolute inset-0 bg-gradient-to-r from-travo-darker/80 to-transparent"></div>
                 <div class="absolute inset-0 bg-gradient-to-t from-travo-darker via-travo-darker/20 to-transparent flex flex-col justify-end p-12">
                     <span class="text-travo-green text-xs font-bold uppercase tracking-widest mb-2">Security</span>
-                    <h3 class="text-3xl font-serif italic text-white leading-tight mb-4">Protecting your data.</h3>
+                    <h3 class="text-3xl font-display text-white leading-tight mb-4">Protecting your data.</h3>
                     <p class="text-sm text-gray-300 max-w-sm">We take security seriously. Please confirm your credentials to protect your itineraries and account settings.</p>
                 </div>
             </div>

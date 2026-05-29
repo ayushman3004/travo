@@ -228,7 +228,7 @@ Respond with ONLY a valid JSON object in this exact structure:
   }
 }
 
-Generate exactly {$daysCount} days in the itinerary. All budget values must be realistic numeric amounts in USD appropriate for the budget level "{$budget}". Include at least 3 real hotel recommendations, 4-6 real activities/attractions, 3-6 real food recommendations, and 8-12 destination-specific packing suggestions.
+Generate exactly {$daysCount} days in the itinerary. All budget values must be realistic numeric amounts in INR (Indian Rupees ₹) appropriate for the budget level of ₹{$budget}. Include at least 3 real hotel recommendations, 4-6 real activities/attractions, 3-6 real food recommendations, and 8-12 destination-specific packing suggestions.
 PROMPT;
     }
 

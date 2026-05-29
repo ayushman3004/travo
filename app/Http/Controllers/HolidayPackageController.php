@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\HolidayPackage;
+use App\Models\Destination;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -55,6 +56,33 @@ class HolidayPackageController extends Controller
             ->limit(3)
             ->get();
 
-        return view('packages.show', compact('package', 'related'));
+        // Dynamically find a matching destination model
+        $destination = Destination::where('name', $package->destination)->first();
+        if (!$destination && $package->sub_destinations) {
+            foreach ($package->sub_destinations as $subDest) {
+                $destination = Destination::where('name', $subDest)->first();
+                if ($destination) {
+                    break;
+                }
+            }
+        }
+        if (!$destination) {
+            $destination = Destination::where('name', 'like', '%' . $package->region . '%')->first();
+        }
+
+        $isSaved = false;
+        $reviews = collect();
+        if ($destination) {
+            if (auth()->check()) {
+                $isSaved = auth()->user()->savedTrips()
+                    ->where('destination_id', $destination->id)
+                    ->where('type', 'bookmark')
+                    ->exists();
+            }
+            // Paginate reviews for the destination
+            $reviews = $destination->reviews()->with('user')->orderBy('created_at', 'desc')->paginate(5);
+        }
+
+        return view('packages.show', compact('package', 'related', 'destination', 'isSaved', 'reviews'));
     }
 }

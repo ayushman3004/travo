@@ -31,4 +31,26 @@ class WeatherController extends Controller
 
         return response()->json($weather);
     }
+
+    /**
+     * Search weather by city name query.
+     */
+    public function search(string $query): JsonResponse
+    {
+        // Try to match a destination in the database first to get precise coordinates
+        $dest = Destination::where('name', 'like', '%' . $query . '%')->first();
+
+        if ($dest && isset($dest->location['lat']) && isset($dest->location['lng'])) {
+            $lat = $dest->location['lat'];
+            $lng = $dest->location['lng'];
+            $weather = $this->weatherService->getWeather((float) $lat, (float) $lng);
+            // Overwrite city name to match database destination name
+            $weather['city'] = $dest->name;
+            return response()->json($weather);
+        }
+
+        $weather = $this->weatherService->getWeatherByCity($query);
+
+        return response()->json($weather);
+    }
 }
